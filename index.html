@@ -30,14 +30,14 @@ const ME = {
     { title: "Secondary Education (SSC)", place: "Ravindra Bharathi School", when: "2020", note: "CGPA 9.7" }
   ],
   // Up to 9. Each one gets a building. Spell them the same way in "uses" below.
-  skills: ["Python","PostgreSQL","OpenCV","NumPy","Tesseract OCR","Pandas","TensorFlow","Keras","HTML and CSS"],
+  skills: ["Python","PostgreSQL","OpenCV","NumPy","Tesseract OCR","TensorFlow","Keras","Power BI","Tableau"],
   // The full list, shown in the quick resume.
   allSkills: [
     ["Programming languages", "Python, C"],
     ["AI and machine learning", "Generative AI, Deep Learning, Transfer Learning, TensorFlow, Keras, Scikit-learn"],
     ["Data and image processing", "OpenCV, Tesseract OCR, NumPy, Pandas, Data Preprocessing, Data Augmentation"],
-    ["Web development", "HTML, CSS"],
-    ["Databases", "PostgreSQL"],
+    ["Data visualization", "Power BI, Tableau, Excel"],
+    ["Databases and web", "PostgreSQL, HTML, CSS"],
     ["Tools", "Git, GitHub, Jupyter Notebook"]
   ],
   // building: true keeps a tower half built, with a crane. Delete it when the project is finished.
@@ -47,17 +47,27 @@ const ME = {
       problem: "Answers are hard to find when they are spread across long PDFs.",
       made: "I'm building an application that uses LangChain and an LLM to turn PDFs into a Neo4j knowledge graph.",
       result: "A RAG pipeline that answers questions from the graph and shows the source of each answer.",
-      uses: ["Python","LangChain","LLM API","RAG","Neo4j"], link: "", demo: "" },
+      uses: ["Python","LangChain","LLM API","RAG","Neo4j"], link: "https://github.com/PalantiHarika/knowledge-graph-builder", demo: "" },
     { name: "Smart Receipt Scanner", line: "Reads the shop, date and total from a receipt photo and tracks your spending.",
       problem: "Typing every bill in by hand is slow, and it's easy to make mistakes.",
       made: "A web application that cleans the photo with OpenCV, reads it with Tesseract OCR and picks out the details.",
       result: "Expenses are saved in PostgreSQL, with SQL reports of spending by month and category.",
-      uses: ["Python","OpenCV","Tesseract OCR","PostgreSQL","HTML and CSS"], link: "", demo: "" },
+      uses: ["Python","OpenCV","Tesseract OCR","PostgreSQL"], link: "https://github.com/PalantiHarika/smart-receipt-scanner", demo: "" },
     { name: "Pneumonia Detection", line: "A college team project that classifies chest X-rays as pneumonia or normal.",
       problem: "A model can only learn well from clean, consistent images.",
-      made: "I was responsible for data preprocessing. I prepared and augmented the X-ray images using OpenCV and NumPy.",
+      made: "I was responsible for data preprocessing. I resized, rescaled and augmented 5,216 training images with Keras.",
       result: "The images were ready for the team's DenseNet121 model, which used transfer learning.",
-      uses: ["Python","TensorFlow","Keras","OpenCV","NumPy","Pandas","Scikit-learn"], link: "", demo: "" }
+      uses: ["Python","TensorFlow","Keras","NumPy"], link: "https://github.com/PalantiHarika/Pneumonia-Detection-Using-DenseNet121", demo: "" },
+    { name: "Sales Dashboard", line: "Four years of sales, cost and profit on one page.",
+      problem: "Big sales sheets hide the answers people need.",
+      made: "A Power BI dashboard with region, product and customer views, and filters for date and ship mode.",
+      result: "It shows 1.27M in sales, with the Central region selling the most.",
+      uses: ["Power BI","Excel"], link: "https://github.com/PalantiHarika/PowerBi---Projects", demo: "" },
+    { name: "Factory Dashboard", line: "Finds which factories and machines lose the most time.",
+      problem: "160,704 machine readings are too many to check by hand.",
+      made: "A Tableau dashboard where you click a factory to see its machines.",
+      result: "Two types of machine, laser welders in Seiko and laser cutters in Shenzhen, caused most of the lost time.",
+      uses: ["Tableau"], link: "https://github.com/PalantiHarika/Dashboards", demo: "" }
   ],
   courses: [
     { title: "TCS iON NQT (IT)", place: "79%", when: "March 2026" },
@@ -67,7 +77,7 @@ const ME = {
   ],
   facts: [                            // unlocked at 5, 10 and 15 floors in the game
     "Fact unlocked: I scored 79% in the TCS iON NQT in March 2026.",
-    "Fact unlocked: I prepared the X-ray images for my college team's pneumonia project.",
+    "Fact unlocked: I prepared over 5,000 X-ray images for my college team's pneumonia project.",
     "Fact unlocked: this city gets a new tower each time I start a project."
   ],
   email: "palantiharika2106@gmail.com",
@@ -237,7 +247,7 @@ SC(`<path d="M14 70h102v7H14zM22 77h6v23h-6zM102 77h6v23h-6z" fill="#8a5b36"/><r
 SC(`<path d="M48 100l5-20h24l5 20z" fill="#1a1d4a"/><path d="M42 30h46q0 34-23 38-23-4-23-38z" fill="#f4b63f"/><path d="M42 36H30q0 18 16 20M88 36h12q0 18-16 20" fill="none" stroke="#f4b63f" stroke-width="5"/><path d="M61 66h8v16h-8z" fill="#f4b63f"/>`),
 SC(`<g fill="#3a3f8c"><path d="M16 24h28v76H16zM51 24h28v76H51zM86 24h28v76H86z"/></g><g stroke="#8fe3d8" stroke-width="3"><path d="M22 36h16M22 48h16M22 60h10M57 36h10M57 48h16M57 60h16M92 36h16M92 48h8M92 60h16"/></g>`)];
 function openIn(i){const p=projects[i],d=$("#inside");d.style.setProperty("--c",PAL[i]);
- const f=[["What it is",esc(p.line)],["The problem",esc(p.problem)],[p.building?"What I'm making":"What I did",esc(p.made)],[p.building?"What it will do":"The result",esc(p.result)],["Built with",ul(p.uses)+(p.link||p.demo?`<div class="links" style="padding:0">${p.link?`<a class="btn" href="${esc(p.link)}">Code</a>`:""}${p.demo?`<a class="btn" href="${esc(p.demo)}">Live demo</a>`:""}</div>`:"")]];
+ const f=[["What it is",esc(p.line)],["The problem",esc(p.problem)],[p.building?"What I'm making":"What I did",esc(p.made)],[p.building?"What it will do":"The result",esc(p.result)],["Built with",ul(p.uses)+(p.link||p.demo?`<div class="links" style="padding:0">${p.link?`<a class="btn" href="${esc(p.link)}">See it on GitHub</a>`:""}${p.demo?`<a class="btn" href="${esc(p.demo)}">Live demo</a>`:""}</div>`:"")]];
  d.innerHTML=`<button class="btn x" data-close>Close</button><div class="roof"><h2>${esc(p.name)}</h2></div>`+f.map((r,k)=>`<div class="floor">${ROOMS[k]}<div><h3>${r[0]}</h3>${r[1].startsWith("<ul")?r[1]:`<p>${r[1]}</p>`}</div></div>`).join("");
  d.showModal();d.scrollTop=0;$$(".floor",d).forEach((e,k)=>CALM?e.classList.add("lit"):setTimeout(()=>e.classList.add("lit"),180+k*190))}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[data-close],[data-in]");
@@ -291,6 +301,7 @@ function plot(id,bx,by,h,draw,x={}){B.push({id,bx,by,w:3,d:3,h,draw,gr:0,...x})}
 const slots=[[0,0],[1,0],[0,1]];
 projects.forEach((p,i)=>{const[bx,by]=at(...slots[i%3]),two=projects.length>i%3+3,back=i<3,s=two?1.35:2,ox=bx+(two?(back?.12:1.5):.5),oy=by+(two?(back?.12:1.5):.5),c=PAL[i],n=i%3,q=(f,h,col)=>({x:ox+s*(1-f)/2,y:oy+s*(1-f)/2,w:s*f,d:s*f,h,c:col||c});
  const ts=n==0?[q(1,90),q(.76,85),q(.5,60)]:n==1?[q(1,26,"#f0eaf8"),q(.84,150)]:[q(1,60),q(.86,8,"#f0eaf8"),q(.86,70),q(.7,8,"#f0eaf8"),q(.7,50)];
+ if(!back)ts.forEach(t=>t.h*=.45);
  const h=ts.reduce((a,t)=>a+t.h,0),mx=ox+s/2,my=oy+s/2;
  B.push({id:"project"+i,p:i,bx:ox,by:oy,w:s,d:s,h,gr:0,name:p.name,building:p.building,draw:(b,T)=>{const e=ease(b.gr)*(p.building?.6:1);tiers(ts,e,i*40+9,.58);
   if(e>.995){if(n==0){ln(P(mx,my,h),P(mx,my,h+48),tint("#dfe0ff"),2.2);const t=P(mx,my,h+48);g.fillStyle=Math.sin(T*3)>0?"#ff6240":"#8d3a3a";g.beginPath();g.arc(...t,3*S,0,7);g.fill()}

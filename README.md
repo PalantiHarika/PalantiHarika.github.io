@@ -1,13 +1,10 @@
-# Harika Palanti
+# Harika Palanti: portfolio website
 
-[Portfolio](https://palantiharika.github.io/) · [Résumé](https://palantiharika.github.io/magic/resume.pdf) · [Interactive library](https://palantiharika.github.io/magic/library.html)
+**[Open the portfolio](https://palantiharika.github.io/ai/)** · [Résumé](https://palantiharika.github.io/ai/resume.pdf)
 
-## Live projects
+| Folder | What is in it |
+| --- | --- |
+| `ai/` | The portfolio page and résumé |
+| `ai/demos/` | Live demos: [receipt scanner](https://palantiharika.github.io/ai/demos/receipt.html), [knowledge graph](https://palantiharika.github.io/ai/demos/graph.html) and [X-ray model](https://palantiharika.github.io/ai/demos/xray.html) |
 
-| Project | Engineering decision | Tools |
-| --- | --- | --- |
-| [QueueDesk](https://github.com/PalantiHarika/queuedesk) · [Deadline viewer](https://palantiharika.github.io/queuedesk/) | Check a ticket’s version before saving an edit. Record successful changes in the same transaction. | FastAPI, SQLite, pytest |
-| [Smart Receipt Scanner](https://github.com/PalantiHarika/smart-receipt-scanner) · [Reconcile receipts](https://palantiharika.github.io/smart-receipt-scanner/) | Flag repeated payments for manual review when the amount and date cannot identify a single receipt. | OpenCV, Tesseract, PostgreSQL |
-| [LedgerCheck](https://github.com/PalantiHarika/ledgercheck) · [Validate CSV](https://palantiharika.github.io/ledgercheck/) | Sum minor units separately for each currency and reject duplicate references before import. | Python, CSV, SQL |
-| [Knowledge Graph Builder](https://github.com/PalantiHarika/knowledge-graph-builder) · [Explore facts](https://palantiharika.github.io/knowledge-graph-builder/) | Preserve page references during PDF extraction and limit retrieval to a chosen document. | LangChain, Neo4j, Streamlit |
-| [Chest X-ray classification](https://github.com/PalantiHarika/Pneumonia-Detection-Using-DenseNet121) · [Check metrics](https://palantiharika.github.io/Pneumonia-Detection-Using-DenseNet121/) | My role on the four-person college team was preparing the images for training. | Keras, TensorFlow, NumPy |
+The library versions and licences used by the demos are in `ai/demos/lib/VERSIONS.txt`.

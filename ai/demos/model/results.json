@@ -1,0 +1,43 @@
+{
+ "model": {
+  "file": "model/pneumonia.onnx",
+  "bytes": 7649823
+ },
+ "confusion": [
+  [
+   179,
+   55
+  ],
+  [
+   21,
+   369
+  ]
+ ],
+ "samples": [
+  {
+   "file": "samples/xray1.jpg",
+   "label": 0
+  },
+  {
+   "file": "samples/xray2.jpg",
+   "label": 0
+  },
+  {
+   "file": "samples/xray3.jpg",
+   "label": 1
+  },
+  {
+   "file": "samples/xray4.jpg",
+   "label": 1
+  },
+  {
+   "file": "samples/xray5.jpg",
+   "label": 1
+  },
+  {
+   "file": "samples/xray6.jpg",
+   "label": 0
+  }
+ ],
+ "about": "The trained file from the college project is not on GitHub, so this model was trained again for this page with the notebook’s settings: DenseNet121 with frozen ImageNet layers, a 256-unit layer, 50% dropout and 20 epochs on the same 5,216 training X-rays. It reaches 87.8% on the 624 test X-rays. The team’s own first run in the notebook reached 88.8%."
+}

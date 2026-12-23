@@ -203,7 +203,7 @@ function reply(raw){const s=' '+raw.toLowerCase().replace(/[^a-z0-9+#é ]+/g,' '
  if(has(s,'experience',' job','fresher','intern','company'))return 'Harika is a fresher and a 2026 IT graduate, open to work. Her hands-on experience comes from the three projects on this page.';
  const one=skills.flatMap(k=>k[2].split(', ')).find(x=>s.includes(' '+x.toLowerCase().replace(/[^a-z0-9+# ]+/g,' ').trim()+' '));
  if(one){const u=projects.filter(p=>p.t.toLowerCase().includes(one.toLowerCase())&&one.length>1).map(p=>p.name);return `Yes, ${one} is one of Harika’s skills.`+(u.length?` She used it in ${u.join(' and ')}.`:'')}
- const ask=s.match(/ (?:know|knows|use|used|learn|learnt|learned) ([a-z0-9+#]+) $/);
+ const ask=s.match(/ (?:know|knows|use|used|learn|learnt|learned) ([a-z0-9+#]+) +$/);
  if(ask&&!has(' '+ask[1]+' ',' ai ',' her ',' she ',' it ',' you ',' this '))return `${ask[1][0].toUpperCase()+ask[1].slice(1)} isn’t listed on this page. The languages listed are Python, C and SQL.`;
  if(has(s,'skill',' ai ','tech','stack','know','language','database'))return skills.map(k=>k[0]+': '+k[2]).slice(0,has(s,' ai ')?2:6).join('. ')+'.';
  if(has(s,'who','about','harika','yourself'))return 'Harika Palanti is an Information Technology graduate who builds AI applications with Python, LangChain, RAG and Neo4j. She is open to fresher roles.';

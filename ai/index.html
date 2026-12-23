@@ -237,6 +237,21 @@ if(gl){
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(ures,W/2,H/2);gl.uniform2f(urot,rx+hx,ry+hy);gl.uniform1f(ut,time);gl.uniform1f(us,.35+time*.09);gl.uniform1f(ud,D);gl.drawArrays(gl.POINTS,0,pts.length/3)}
 }
+if(!gl){/* No WebGL on this device: draw the same shape on a plain 2D canvas */
+ const g=cv.getContext('2d'),U=430,V=40,TAU=2*Math.PI,{sin,cos,hypot,min,max,abs}=Math,jit=Array.from({length:U*V},()=>(Math.random()-.5)*.22),B=9;
+ const knot=s=>[sin(s)+2*sin(2*s),cos(s)-2*cos(2*s),-.92*sin(3*s)];
+ const mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),fill=Array.from({length:B},(_,i)=>{const d=i/(B-1),c=d<.55?mix([16,52,200],[56,120,255],d/.55):mix([56,120,255],[205,228,255],(d-.55)/.45);return`rgba(${c.map(Math.round)},${.45+.5*d})`});
+ draw=()=>{const D=min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight,t=time;if(!W)return;
+  if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  const m=min(W,H)/2*.252,a=rx+hx,b=ry+hy,z=.35+t*.09,cx=cos(a),sx=sin(a),cy=cos(b),sy=sin(b),cz=cos(z),sz=sin(z),bins=fill.map(()=>[]);
+  for(let i=0;i<U;i++){const s=i/U*TAU,c=knot(s),e=knot(s+.004),f=knot(s-.004);let T=[e[0]-f[0],e[1]-f[1],e[2]-f[2]],l=hypot(...T);T=T.map(x=>x/l);
+   l=hypot(T[0],T[1]);const bx=T[1]/l,by=-T[0]/l,nx=by*T[2],ny=-bx*T[2],nz=bx*T[1]-by*T[0],tw=2*s+.35*sin(3*s+t*.35),ct=cos(tw),st=sin(tw),w=.64+.06*sin(3*s+t*.5),h=.47+.05*cos(6*s-t*.4);
+   for(let j=0;j<V;j++){const v=(j+jit[i*V+j])/V*TAU+s*2,q=1+.13*cos(3*v+2*s+t*.3)+.05*sin(5*v-3*s)+.02*sin(12*s+2*v+t*.8),p=cos(v)*w*q,r=sin(v)*h*q,X=ct*p-st*r,Y=st*p+ct*r;
+    const x0=c[0]+bx*X+nx*Y,y0=c[1]+by*X+ny*Y,z0=c[2]+nz*Y,x1=cz*x0-sz*y0,y1=sz*x0+cz*y0,x2=cy*x1+sy*z0,z2=cy*z0-sy*x1,y2=cx*y1-sx*z2,z3=sx*y1+cx*z2,k=13/(13-z3);
+    bins[max(0,min(B-1,(z3+2.4)/4.8*B|0))].push(W/2+x2*k*m,H/2-y2*k*m)}}
+  bins.forEach((o,i)=>{g.fillStyle=fill[i];const r=(.95+i/(B-1)*.65)*max(.75,min(1.2,m/170));for(let k=0;k<o.length;k+=2)g.fillRect(o[k],o[k+1],r,r)})}
+}
 const sway=()=>{if(!drag){rx+=(-.2+.14*Math.sin(time*.31)-rx)*.01;ry+=(.1+.26*Math.sin(time*.24)-ry)*.01}};
 function tick(t){raf=0;const d=Math.min(50,t-last)/1000;last=t;if(run){time+=d;if(!drag)sway()}
  if(!drag){ry+=vy;rx+=vx;vx*=.94;vy*=.94}hx+=(tx-hx)*.05;hy+=(ty-hy)*.05;draw();wake()}
